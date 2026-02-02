@@ -1,0 +1,71 @@
+body{
+    background-color: antiquewhite;
+    display: flex;
+    justify-content: center;
+}
+
+.box{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    align-items: center;
+    background-color: black;
+    color: white;
+    border: 2px solid greenyellow;
+    min-height: 400px;
+    width: 600px;
+    border-radius: 16px;
+}
+
+
+input{
+    padding:5px 0px;
+    border: 2px solid blue;
+}
+
+.btn{
+    background-color: blue;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.inner{
+    display: flex;
+    width:500px;
+    align-items: center;
+    justify-content:space-between;
+    border:2px solid whitesmoke;
+    padding: 0px 20px;
+}
+
+.in1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.in2{
+    display: flex;
+    gap:25px;
+}
+
+.bt2{
+  background: none;
+  border: none;
+  color : red;
+  cursor: pointer;
+}
+
+#count{
+    margin-top: 100px;
+    width: 100%;
+    text-align: center;
+   
+}
+
+
+
+.in1 input:checked ~ h3 {
+    text-decoration: line-through;
+    opacity: 0.6;
+}

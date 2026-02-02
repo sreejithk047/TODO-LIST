@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="box">
+      <h1>TO DO LIST</h1>
+      <div>
+        <input type="text" id="content" />
+        <button onclick="add()" class="btn">ADD</button>
+      </div>
+      <h2>Task List</h2>
+      <div id="dis"></div>
+      <div id="count">
+        <hr />
+        completed : <span id="done">0</span> | Uncompleted :
+        <span id="undone">0</span>
+      </div>
+    </div>
+
+    <script>
+      function add() {
+        let content = document.getElementById("content").value;
+        let task = document.createElement("div");
+
+        task.innerHTML = `
+                <div class="inner">
+                    <div class="in1"> 
+                    
+                    <input type="checkbox" onchange="updateStatus()">
+                    
+                    <h3 class='sh'>${content} </h3>
+                    </div>
+                    <div class="in2">
+                    <button class='bt2' onclick="dlt(this)">Delete</button>
+                    <button class='bt2' onclick="edt(this)">Edit</button>
+                    </div>
+                </div>
+            
+           `;
+        document.getElementById("dis").appendChild(task);
+        updateStatus();
+      }
+
+      function dlt(btn) {
+        btn.parentNode.parentNode.remove();
+        updateStatus();
+      }
+
+      function edt(btn) {
+        let text = btn.parentNode.parentNode.querySelector(".sh");
+        let newText = prompt("enter content");
+        text.innerText = newText;
+        
+      }
+
+      function updateStatus() {
+        let boxes = document.querySelectorAll('#dis input[type="checkbox"]');
+        let done = 0;
+        let undone = 0;
+
+        boxes.forEach((box) => {
+          if (box.checked) done++;
+          else undone++;
+        });
+
+        document.getElementById("done").innerText = done;
+        document.getElementById("undone").innerText = undone;
+      }
+    </script>
+  </body>
+</html>
